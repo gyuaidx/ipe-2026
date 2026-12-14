@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>무릎예습 — 불안을 예습으로 바꾸는 맞춤 회복 타임라인</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="workspace-shell" id="workspaceShell">
+    <!-- 데스크톱 시연/발표용 보조 컨트롤 패널 (실제 모바일 화면에서는 숨김) -->
+    <aside class="demo-panel" id="demoPanel" aria-label="발표 시연용 시점 시뮬레이터">
+      <div class="demo-badge">IPE 시연 컨트롤 · 간호 × SW·디자인</div>
+      <h1 class="demo-title">무릎예습 <span class="demo-sub">KneeStep</span></h1>
+      <p class="demo-desc">
+        김서윤(23·체육교육과 4학년) 환자가 수술 전부터 교원실습 복귀까지
+        <strong>“지금 내가 어디에 있고, 무엇이 다가오는지”</strong> 미리 예습하며
+        불안을 줄이는 모바일 웹앱입니다.
+      </p>
+
+      <div class="demo-section">
+        <div class="demo-label">1. 모노폴리 말 이동 시뮬레이션</div>
+        <p class="demo-hint">단계를 클릭하면 보드 위 서윤 님의 말이 한 칸씩 점프하며 이동하고, 각 단계 예습 화면이 바뀝니다.</p>
+        <div class="demo-stage-grid" id="demoStageButtons"></div>
+      </div>
+
+      <div class="demo-section">
+        <div class="demo-label">2. 수술명 확정 반영</div>
+        <div class="demo-surgery-list" id="demoSurgeryButtons"></div>
+      </div>
+
+      <div class="demo-section demo-actions">
+        <button type="button" class="demo-action-btn" id="toggleFrameBtn">📱 모바일 화면만 크게 보기</button>
+        <button type="button" class="demo-action-btn secondary" id="resetDemoBtn">↺ 체크·기록 초기화</button>
+      </div>
+    </aside>
+
+    <!-- 실제 환자가 보는 모바일 화면 -->
+    <main class="phone-stage">
+      <button type="button" class="exit-fullscreen-btn" id="exitFullscreenBtn" hidden>← 시연 컨트롤 열기</button>
+
+      <div class="phone-frame" id="phoneFrame">
+        <!-- 모바일 상태바 -->
+        <div class="status-bar" aria-hidden="true">
+          <span class="status-time" id="statusTime">16:05</span>
+          <div class="status-notch"></div>
+          <div class="status-icons">
+            <span>5G</span>
+            <span class="battery-icon"><span class="battery-fill"></span></span>
+          </div>
+        </div>
+
+        <!-- 앱 상단 헤더 -->
+        <header class="app-header">
+          <div class="app-brand">
+            <span class="brand-dot"></span>
+            <div>
+              <div class="brand-name">무릎예습</div>
+              <div class="brand-tagline">내 회복 타임라인</div>
+            </div>
+          </div>
+          <div class="header-right">
+            <button type="button" class="stage-pill-btn" id="headerStagePill" title="현재 단계 빠르게 바꾸기">
+              <span class="pulse-dot"></span>
+              <span id="headerStageText">1단계 · 수술 전</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- 스크롤 가능한 본문 영역 -->
+        <div class="app-scroll" id="appScroll">
+          <!-- TAB 1: 타임라인 (홈) -->
+          <section class="tab-view active" id="tab-timeline" data-tab="timeline">
+            <!-- 환자 현재 위치 히어로 카드 -->
+            <div class="hero-card">
+              <div class="hero-top">
+                <div class="hero-avatar-wrap">
+                  <img src="seoyoon_persona.jpg" alt="김서윤 님 프로필" class="hero-avatar" onerror="this.style.display='none'" />
+                </div>
+                <div class="hero-meta">
+                  <div class="hero-greeting">서윤 님, 지금 여기까지 왔어요</div>
+                  <div class="hero-stage-title" id="heroStageTitle">1단계 · 수술 결정 & 정보 탐색기</div>
+                  <div class="hero-submeta" id="heroSurgeryBadge">수술명 확인 전 (인대 손상)</div>
+                </div>
+              </div>
+
+              <p class="hero-reassurance" id="heroMessage"></p>
+
+              <!-- 진행률 -->
+              <div class="milestone-bar-box">
+                <div class="milestone-row">
+                  <span class="milestone-label">전체 회복 여정</span>
+                  <strong id="progressStepText">1 / 8칸</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="progressFill" style="width: 14%"></div>
+                </div>
+                <div class="milestone-foot">
+                  <span id="heroMobilityText">일상 보행 가능</span>
+                  <span id="heroChecklistSummary">예습 체크 0/4</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 모노폴리형 회복 보드 (메인) -->
+            <div class="section-block">
+              <div class="section-head">
+                <h2 class="section-title">🎲 한 칸씩 예습하는 회복 보드</h2>
+                <div class="view-switch" role="tablist" aria-label="보기 방식">
+                  <button type="button" class="view-switch-btn active" id="viewBoardBtn">보드</button>
+                  <button type="button" class="view-switch-btn" id="viewListBtn">목록</button>
+                </div>
+              </div>
+
+              <!-- 수술명 맞춤 안내 미니 배너 -->
+              <div class="surgery-banner" id="surgeryBanner">
+                <div class="surgery-banner-text">
+                  <strong id="surgeryBannerTitle">수술명 확인 전</strong>
+                  <span id="surgeryBannerNote"></span>
+                </div>
+                <button type="button" class="mini-link-btn" id="openSurgeryPickerBtn">변경</button>
+              </div>
+
+              <!-- 보드 뷰 -->
+              <div id="boardViewWrap">
+                <div class="monopoly-board-shell">
+                  <div class="monopoly-board" id="monopolyBoard">
+                    <!-- JS로 8칸(1~7단계 + GOAL) + 중앙 보드 + 이동 말 렌더링 -->
+                  </div>
+                </div>
+
+                <!-- 한 칸씩 이동 컨트롤 바 -->
+                <div class="board-controls">
+                  <button type="button" class="move-btn prev" id="prevTileBtn" aria-label="이전 칸으로 이동">◀ 이전</button>
+                  <button type="button" class="move-btn next" id="nextTileBtn">
+                    <span class="move-dice">🎲</span>
+                    <span id="nextTileBtnLabel">다음 칸 이동 ▶</span>
+                  </button>
+                </div>
+
+                <!-- 선택/현재 칸 모노폴리 예습 카드 (Title Deed 스타일) -->
+                <div class="deed-card" id="deedCard"></div>
+              </div>
+
+              <!-- 목록 뷰 (토글 가능) -->
+              <div class="timeline-list" id="timelineList" hidden></div>
+            </div>
+
+            <!-- 지금 서윤 님의 작은 불안 퀵 해소 -->
+            <div class="section-block">
+              <div class="section-head">
+                <h2 class="section-title">지금 드는 작은 불안, 미리 확인해요</h2>
+                <span class="section-tag">현재 칸 맞춤</span>
+              </div>
+              <div class="quick-anxiety-list" id="quickAnxietyList"></div>
+            </div>
+          </section>
+
+          <!-- TAB 2: 불안·기록 (투명한 내 기록 & 자가체크) -->
+          <section class="tab-view" id="tab-records" data-tab="records">
+            <div class="page-intro teal">
+              <div class="page-intro-eyebrow">숨김 없는 투명 기록</div>
+              <h2>내 몸 상태와 수치를<br />직접 눈으로 확인해요</h2>
+              <p>궁금한 질문은 미리 적어두고, 검사 수치와 오늘 증상을 쉬운 말로 기록하면 막연한 불안이 줄어들어요.</p>
+            </div>
+
+            <!-- 정상 vs 위험 신호 자가체크 -->
+            <div class="card-panel">
+              <div class="panel-head">
+                <h3>🩺 10초 증상 자가체크</h3>
+                <span class="mini-badge">간호 기준</span>
+              </div>
+              <p class="panel-desc">지금 해당하는 증상을 선택하면 정상 회복 범위인지, 병원에 연락해야 하는지 바로 알려드려요.</p>
+              <div class="symptom-list" id="symptomCheckList"></div>
+              <div class="triage-result" id="triageResult"></div>
+            </div>
+
+            <!-- 오늘 통증 & 붓기 기록 -->
+            <div class="card-panel">
+              <div class="panel-head">
+                <h3>📊 오늘 통증 · 붓기 기록</h3>
+                <span class="mini-badge soft" id="painValueBadge">통증 3 / 10</span>
+              </div>
+              <div class="pain-slider-wrap">
+                <input type="range" min="0" max="10" value="3" id="painSlider" class="pain-slider" />
+                <div class="pain-scale-labels">
+                  <span>0 편함</span>
+                  <span>4 진통제 고려</span>
+                  <span>7 심함</span>
+                  <span>10 극심</span>
+                </div>
+              </div>
+              <p class="pain-guidance" id="painGuidance"></p>
+            </div>
+
+            <!-- 투명한 검사·수치 노트 -->
+            <div class="card-panel">
+              <div class="panel-head">
+                <h3>🔍 투명한 내 검사·수치 번역</h3>
+                <span class="mini-badge good">숨김 없음</span>
+              </div>
+              <div class="records-list" id="transparentRecordsList"></div>
+            </div>
+
+            <!-- 의사에게 물어볼 질문 리스트 (QPL) -->
+            <div class="card-panel">
+              <div class="panel-head">
+                <h3>💬 외래 · 회진 질문 체크리스트</h3>
+                <span class="mini-badge" id="qplCountBadge">0/4 확인</span>
+              </div>
+              <p class="panel-desc">진료실에 들어가면 긴장해서 까먹기 쉬워요. 미리 적어두고 확인한 질문은 체크하세요.</p>
+              <div class="qpl-list" id="qplList"></div>
+              <form class="qpl-form" id="qplForm">
+                <input type="text" id="qplInput" placeholder="궁금한 질문 추가 (예: 샤워는 언제부터?)" maxlength="80" />
+                <button type="submit">추가</button>
+              </form>
+            </div>
+          </section>
+
+          <!-- TAB 3: 3층·돌봄 (자취방 생활 & 10분 지인 돌봄) -->
+          <section class="tab-view" id="tab-care" data-tab="care">
+            <div class="page-intro sky">
+              <div class="page-intro-eyebrow">3층 자취방 · 혼자 회복하기</div>
+              <h2>혼자서도 안전하게,<br />도움은 부담 없이 나눠요</h2>
+              <p>3층 계단 이동법부터 10분 거리 지인·부모님께 부담 없이 보내는 요청 카드까지 준비했어요.</p>
+            </div>
+
+            <!-- 3층 계단 & 자취방 안전 예습 -->
+            <div class="card-panel">
+              <div class="panel-head">
+                <h3>🪜 3층 자취방 목발 계단 공식</h3>
+                <span class="mini-badge coral">퇴원 전 필수 예습</span>
+              </div>
+              <div class="stair-guide-grid">
+                <div class="stair-card up">
+                  <div class="stair-icon">⬆️ 올라갈 때</div>
+                  <div class="stair-rule">건강한 발 먼저!</div>
+                  <p>1) 건강한 다리 먼저 한 칸 올리기<br />2) 목발과 아픈 다리를 따라 올리기</p>
+                </div>
+                <div class="stair-card down">
+                  <div class="stair-icon">⬇️ 내려갈 때</div>
+                  <div class="stair-rule">목발 + 아픈 발 먼저!</div>
+                  <p>1) 목발을 아래 칸에 먼저 짚기<br />2) 아픈 다리 내린 뒤 건강한 다리 이동</p>
+                </div>
+              </div>
+              <div class="tip-strip">
+                <strong>💡 3층 자취방 꿀팁:</strong> 입원 전 침대 옆에 생수·충전기·간식을 배치하고, 퇴원 날 가방은 절대 직접 들지 말고 지인·동행 매니저에게 맡기세요.
+              </div>
+            </div>
+
+            <!-- 10분 거리 지인 & 부모님 마이크로 부탁 카드 -->
+            <div class="card-panel">
+              <div class="panel-head">
+                <h3>💌 부담 없는 '10분 부탁 카드'</h3>
+                <span class="mini-badge soft">원터치 복사</span>
+              </div>
+              <p class="panel-desc">"와줘서 간병해줘" 대신 시간과 범위가 명확한 작은 부탁 카드로 미안함을 줄여요.</p>
+              <div class="micro-care-list" id="microCareList"></div>
+            </div>
+
+            <!-- 부모님 건강 배려 안심 안내 -->
+            <div class="card-panel soft-warm">
+              <div class="panel-head">
+                <h3>👨‍👩‍👧 부모님(당뇨·고혈압) 배려 돌봄 팁</h3>
+              </div>
+              <ul class="bullet-list">
+                <li><strong>수술 당일만 핵심 동행:</strong> 장시간 병실 상주 간병은 부모님 혈압·혈당에 무리가 갈 수 있어요. 간호·간병통합서비스 병동을 적극 활용하세요.</li>
+                <li><strong>하루 한 번 안심 리포트:</strong> 걱정해서 밤잠 설치시지 않도록 저녁에 위 '안심 보고 카드'로 상태를 간단히 공유해 보세요.</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- TAB 4: 지원·복귀 (경제·사회·교원실습 허브) -->
+          <section class="tab-view" id="tab-support" data-tab="support">
+            <div class="page-intro indigo">
+              <div class="page-intro-eyebrow">의학 · 경제 · 사회 통합 지원</div>
+              <h2>비용과 교원실습 고민,<br />활용할 제도를 모았어요</h2>
+              <p>혼자 비용과 학업을 다 떠안지 않도록 23세 자취생이 실제로 신청할 수 있는 지원만 추렸어요.</p>
+            </div>
+
+            <!-- 교원실습 복귀 가이드 카드 -->
+            <div class="card-panel practicum-card">
+              <div class="panel-head">
+                <h3>🎓 교원실습 안전 복귀 가이드</h3>
+                <span class="mini-badge">안전 기준</span>
+              </div>
+              <div class="do-dont-grid">
+                <div class="do-box">
+                  <div class="box-label">✅ 실습 시 가능</div>
+                  <ul>
+                    <li>이론 수업 · 참관 · 구두 지도</li>
+                    <li>30분마다 착석 휴식 병행</li>
+                    <li>시범 동작은 학생 대표 활용</li>
+                  </ul>
+                </div>
+                <div class="dont-box">
+                  <div class="box-label">⚠️ 피해야 할 동작</div>
+                  <ul>
+                    <li>배드민턴 등 급회전·점프 시범</li>
+                    <li>오래 쪼그려 앉기 · 달리기</li>
+                    <li>통증 참고 무리하게 서 있기</li>
+                  </ul>
+                </div>
+              </div>
+              <button type="button" class="primary-full-btn" id="openPracticumSummaryBtn">
+                📄 실습 지도교수 · 학과 공유용 회복 요약서 보기
+              </button>
+            </div>
+
+            <!-- 필터별 경제·돌봄·학업 지원 제도 -->
+            <div class="section-block">
+              <div class="section-head">
+                <h2 class="section-title">서윤 님 맞춤 지원 제도</h2>
+              </div>
+              <div class="filter-chips" id="supportFilterChips">
+                <button type="button" class="chip active" data-filter="all">전체</button>
+                <button type="button" class="chip" data-filter="경제">💰 경제·보험</button>
+                <button type="button" class="chip" data-filter="돌봄">🤝 돌봄·이동</button>
+                <button type="button" class="chip" data-filter="학업">🏫 학교·실습</button>
+              </div>
+              <div class="support-list" id="supportList"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 하단 네비게이션 바 -->
+        <nav class="bottom-nav" aria-label="앱 주요 메뉴">
+          <button type="button" class="nav-item active" data-target="timeline">
+            <span class="nav-icon">🗺️</span>
+            <span class="nav-label">타임라인</span>
+          </button>
+          <button type="button" class="nav-item" data-target="records">
+            <span class="nav-icon">🩺</span>
+            <span class="nav-label">불안·기록</span>
+          </button>
+          <button type="button" class="nav-item" data-target="care">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">3층·돌봄</span>
+          </button>
+          <button type="button" class="nav-item" data-target="support">
+            <span class="nav-icon">🎓</span>
+            <span class="nav-label">지원·복귀</span>
+          </button>
+        </nav>
+
+        <!-- 바텀 시트 모달 (단계 상세 예습 / 수술명 선택 / 실습 요약서) -->
+        <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+        <div class="bottom-sheet" id="bottomSheet" role="dialog" aria-modal="true" hidden>
+          <div class="sheet-handle-bar"><span class="sheet-handle"></span></div>
+          <div class="sheet-content" id="sheetContent"></div>
+        </div>
+
+        <!-- 토스트 알림 -->
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
