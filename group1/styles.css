@@ -51,162 +51,13 @@ input {
   font-family: inherit;
 }
 
-/* 데스크톱 시연 레이아웃 */
+/* 데스크톱 중앙 모바일 크게 보기 레이아웃 */
 .workspace-shell {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 36px;
   min-height: 100vh;
-  padding: 24px;
-}
-
-.workspace-shell.mobile-only .demo-panel {
-  display: none;
-}
-
-.demo-panel {
-  width: 340px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 24px;
-  padding: 24px;
-  box-shadow: var(--shadow-md);
-  flex-shrink: 0;
-}
-
-.demo-badge {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--teal);
-  background: var(--teal-soft);
-  padding: 5px 10px;
-  border-radius: 999px;
-  margin-bottom: 10px;
-}
-
-.demo-title {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.demo-sub {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--teal-mid);
-  margin-left: 4px;
-}
-
-.demo-desc {
-  margin: 10px 0 18px;
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--text-sub);
-}
-
-.demo-section {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--border);
-}
-
-.demo-label {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text-main);
-  margin-bottom: 4px;
-}
-
-.demo-hint {
-  margin: 0 0 10px;
-  font-size: 11.5px;
-  color: var(--text-muted);
-  line-height: 1.45;
-}
-
-.demo-stage-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-}
-
-.demo-stage-btn {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-sub);
-  font-size: 11.5px;
-  font-weight: 600;
-  padding: 8px 8px;
-  border-radius: 10px;
-  cursor: pointer;
-  text-align: left;
-  transition: all 0.18s ease;
-}
-
-.demo-stage-btn:hover {
-  border-color: var(--teal-mid);
-  color: var(--teal);
-}
-
-.demo-stage-btn.active {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
-}
-
-.demo-surgery-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.demo-surgery-btn {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-sub);
-  font-size: 12px;
-  font-weight: 600;
-  padding: 8px 10px;
-  border-radius: 10px;
-  cursor: pointer;
-  text-align: left;
-  transition: all 0.18s ease;
-}
-
-.demo-surgery-btn.active {
-  background: var(--indigo-soft);
-  border-color: var(--indigo);
-  color: var(--indigo);
-}
-
-.demo-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.demo-action-btn {
-  width: 100%;
-  border: none;
-  background: var(--text-main);
-  color: #ffffff;
-  font-size: 12.5px;
-  font-weight: 700;
-  padding: 10px 12px;
-  border-radius: 12px;
-  cursor: pointer;
-}
-
-.demo-action-btn.secondary {
-  background: var(--surface-soft);
-  color: var(--text-sub);
-  border: 1px solid var(--border);
+  padding: 16px;
 }
 
 /* 모바일 폰 프레임 */
@@ -215,28 +66,17 @@ input {
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.exit-fullscreen-btn {
-  margin-bottom: 12px;
-  border: 1px solid var(--border);
-  background: #ffffff;
-  color: var(--text-main);
-  font-size: 12px;
-  font-weight: 700;
-  padding: 8px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
+  width: 100%;
 }
 
 .phone-frame {
   position: relative;
-  width: 396px;
-  height: 820px;
-  max-height: calc(100vh - 40px);
+  width: 430px;
+  max-width: 100%;
+  height: 900px;
+  max-height: calc(100vh - 28px);
   background: var(--bg-app);
-  border-radius: 40px;
+  border-radius: 42px;
   border: 9px solid #1e293b;
   box-shadow: 0 28px 64px rgba(15, 23, 42, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
   display: flex;
@@ -666,7 +506,7 @@ input {
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(3, 108px);
+  grid-template-rows: repeat(3, 114px);
   grid-template-areas:
     "t1 t2 t3"
     "t8 ct t4"
@@ -2043,20 +1883,6 @@ input {
 }
 
 /* 실제 모바일 화면(520px 이하)에서는 네이티브 풀스크린 앱처럼 동작 */
-@media (max-width: 860px) {
-  .workspace-shell {
-    flex-direction: column;
-    padding: 14px;
-    gap: 16px;
-  }
-
-  .demo-panel {
-    width: 100%;
-    max-width: 420px;
-    order: 2;
-  }
-}
-
 @media (max-width: 520px) {
   body {
     background: var(--bg-app);
@@ -2064,17 +1890,10 @@ input {
 
   .workspace-shell {
     padding: 0;
-    gap: 0;
   }
 
-  .demo-panel,
-  .status-bar,
-  .exit-fullscreen-btn {
+  .status-bar {
     display: none !important;
-  }
-
-  .phone-stage {
-    width: 100%;
   }
 
   .phone-frame {
@@ -2084,5 +1903,11 @@ input {
     border: none;
     border-radius: 0;
     box-shadow: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .monopoly-board {
+    grid-template-rows: repeat(3, 102px);
   }
 }

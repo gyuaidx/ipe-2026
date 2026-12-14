@@ -102,54 +102,6 @@
     el.textContent = `${hh}:${mm}`;
   }
 
-  // 시연 컨트롤 패널 렌더링
-  function renderDemoControls() {
-    const stageContainer = document.getElementById("demoStageButtons");
-    stageContainer.innerHTML = ALL_TILES.map((stage) => {
-      const active = stage.id === state.currentStageId ? "active" : "";
-      const prefix = stage.isGoal ? "🏆" : `${stage.id}.`;
-      return `
-        <button type="button" class="demo-stage-btn ${active}" data-stage-id="${stage.id}">
-          ${prefix} ${escapeHtml(stage.boardTitle)}
-        </button>
-      `;
-    }).join("");
-
-    stageContainer.querySelectorAll(".demo-stage-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const targetId = Number(btn.dataset.stageId);
-        if (state.activeTab !== "timeline") {
-          switchTab("timeline");
-        }
-        if (state.viewMode !== "board") {
-          setViewMode("board");
-        }
-        moveTokenStepByStep(targetId);
-      });
-    });
-
-    const surgeryContainer = document.getElementById("demoSurgeryButtons");
-    surgeryContainer.innerHTML = Object.values(PATIENT_PROFILE.surgeries)
-      .map((s) => {
-        const active = s.id === state.surgeryType ? "active" : "";
-        return `
-          <button type="button" class="demo-surgery-btn ${active}" data-surgery-id="${s.id}">
-            ${escapeHtml(s.label)}
-          </button>
-        `;
-      })
-      .join("");
-
-    surgeryContainer.querySelectorAll(".demo-surgery-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.surgeryType = btn.dataset.surgeryId;
-        saveState();
-        renderAll();
-        showToast("수술 기준이 보드와 타임라인에 반영되었어요");
-      });
-    });
-  }
-
   // 모노폴리 말 한 칸씩 점프 이동!
   function moveTokenStepByStep(targetId, silent = false) {
     const clampedTarget = clampTileId(targetId);
@@ -170,7 +122,6 @@
       state.focusedTileId = state.currentStageId;
       saveState();
 
-      renderDemoControls();
       renderHero();
       renderBoardState(true);
       renderDeedCard();
@@ -975,7 +926,6 @@
   }
 
   function renderAll() {
-    renderDemoControls();
     renderHero();
     renderQuickAnxieties();
     renderBoardArea();
@@ -1047,28 +997,6 @@
         saveState();
         renderSupportTab();
       });
-    });
-
-    const shell = document.getElementById("workspaceShell");
-    const exitBtn = document.getElementById("exitFullscreenBtn");
-    document.getElementById("toggleFrameBtn").addEventListener("click", () => {
-      shell.classList.add("mobile-only");
-      exitBtn.hidden = false;
-      requestAnimationFrame(() => positionTokenOnTile(state.currentStageId, false));
-    });
-    exitBtn.addEventListener("click", () => {
-      shell.classList.remove("mobile-only");
-      exitBtn.hidden = true;
-      requestAnimationFrame(() => positionTokenOnTile(state.currentStageId, false));
-    });
-
-    document.getElementById("resetDemoBtn").addEventListener("click", () => {
-      clearTimeout(hopTimer);
-      isHopping = false;
-      state = cloneObj(defaultState);
-      saveState();
-      renderAll();
-      showToast("보드를 START(1단계)로 초기화했어요");
     });
 
     window.addEventListener("resize", () => {

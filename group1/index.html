@@ -9,37 +9,8 @@
 </head>
 <body>
   <div class="workspace-shell" id="workspaceShell">
-    <!-- 데스크톱 시연/발표용 보조 컨트롤 패널 (실제 모바일 화면에서는 숨김) -->
-    <aside class="demo-panel" id="demoPanel" aria-label="발표 시연용 시점 시뮬레이터">
-      <div class="demo-badge">IPE 시연 컨트롤 · 간호 × SW·디자인</div>
-      <h1 class="demo-title">무릎예습 <span class="demo-sub">KneeStep</span></h1>
-      <p class="demo-desc">
-        김서윤(23·체육교육과 4학년) 환자가 수술 전부터 교원실습 복귀까지
-        <strong>“지금 내가 어디에 있고, 무엇이 다가오는지”</strong> 미리 예습하며
-        불안을 줄이는 모바일 웹앱입니다.
-      </p>
-
-      <div class="demo-section">
-        <div class="demo-label">1. 모노폴리 말 이동 시뮬레이션</div>
-        <p class="demo-hint">단계를 클릭하면 보드 위 서윤 님의 말이 한 칸씩 점프하며 이동하고, 각 단계 예습 화면이 바뀝니다.</p>
-        <div class="demo-stage-grid" id="demoStageButtons"></div>
-      </div>
-
-      <div class="demo-section">
-        <div class="demo-label">2. 수술명 확정 반영</div>
-        <div class="demo-surgery-list" id="demoSurgeryButtons"></div>
-      </div>
-
-      <div class="demo-section demo-actions">
-        <button type="button" class="demo-action-btn" id="toggleFrameBtn">📱 모바일 화면만 크게 보기</button>
-        <button type="button" class="demo-action-btn secondary" id="resetDemoBtn">↺ 체크·기록 초기화</button>
-      </div>
-    </aside>
-
     <!-- 실제 환자가 보는 모바일 화면 -->
     <main class="phone-stage">
-      <button type="button" class="exit-fullscreen-btn" id="exitFullscreenBtn" hidden>← 시연 컨트롤 열기</button>
-
       <div class="phone-frame" id="phoneFrame">
         <!-- 모바일 상태바 -->
         <div class="status-bar" aria-hidden="true">
